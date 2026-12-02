@@ -1,0 +1,29 @@
+package com.pasionviajera.api.model;
+
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+
+@Entity
+@Table(name = "destinos")
+public class Destino {
+    @Id
+    @Column(name = "id_destino")
+    private Integer id;
+    private String nombre;
+    private String pais;
+    private String ciudad;
+    private String descripcion;
+    @Column(name = "imagen_url")
+    private String imagenUrl;
+    private Boolean activo;
+
+    public Integer getId() { return id; }
+    public String getNombre() { return nombre; }
+    public String getPais() { return pais; }
+    public String getCiudad() { return ciudad; }
+    public String getDescripcion() { return descripcion; }
+    public String getImagenUrl() { return imagenUrl; }
+    public Boolean getActivo() { return activo; }
+}
