@@ -1,6 +1,14 @@
 package com.pasionviajera.api.controller;
 
+import com.pasionviajera.api.Dto.DestinoRequest;
 import com.pasionviajera.api.Dto.DestinoResponse;
+import jakarta.validation.Valid;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.ResponseStatus;
 import com.pasionviajera.api.Service.DestinoService;
 
 import io.swagger.v3.oas.annotations.Operation;
@@ -29,6 +37,23 @@ public class DestinoController {
     @GetMapping
     public List<DestinoResponse> listar() {
         return servicio.listarActivos();
+    }
+
+    @PostMapping
+    @ResponseStatus(HttpStatus.CREATED)
+    public DestinoResponse crear(@Valid @RequestBody DestinoRequest datos) {
+        return servicio.crear(datos);
+    }
+
+    @PutMapping("/{id}")
+    public DestinoResponse actualizar(@PathVariable Integer id, @Valid @RequestBody DestinoRequest datos) {
+        return servicio.actualizar(id, datos);
+    }
+
+    @DeleteMapping("/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void desactivar(@PathVariable Integer id) {
+        servicio.desactivar(id);
     }
 
     @Operation(summary = "Consulta un destino activo por ID")
