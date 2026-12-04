@@ -14,6 +14,7 @@ import com.pasionviajera.api.Service.DestinoService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;
 
 import java.util.List;
@@ -39,17 +40,20 @@ public class DestinoController {
         return servicio.listarActivos();
     }
 
+    @SecurityRequirement(name = "bearerAuth")
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     public DestinoResponse crear(@Valid @RequestBody DestinoRequest datos) {
         return servicio.crear(datos);
     }
 
+    @SecurityRequirement(name = "bearerAuth")
     @PutMapping("/{id}")
     public DestinoResponse actualizar(@PathVariable Integer id, @Valid @RequestBody DestinoRequest datos) {
         return servicio.actualizar(id, datos);
     }
 
+    @SecurityRequirement(name = "bearerAuth")
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void desactivar(@PathVariable Integer id) {

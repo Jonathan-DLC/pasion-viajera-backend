@@ -3,6 +3,8 @@ package com.pasionviajera.api.controller;
 import com.pasionviajera.api.Dto.PagoRequest;
 import com.pasionviajera.api.Dto.PagoResponse;
 import com.pasionviajera.api.Service.PagoService;
+import com.pasionviajera.api.model.TipoRol;
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import java.util.List;
@@ -11,6 +13,7 @@ import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 
 @Tag(name = "Pagos")
+@SecurityRequirement(name = "bearerAuth")
 @RestController
 @RequestMapping("/api/reservas/{reservaId}/pagos")
 public class PagoController {
@@ -29,7 +32,8 @@ public class PagoController {
     @GetMapping
     public List<PagoResponse> listar(@PathVariable Integer reservaId, Authentication cuenta) {
         boolean esEquipo = cuenta.getAuthorities().stream().anyMatch(permiso ->
-                permiso.getAuthority().equals("ROLE_ADMINISTRADOR") || permiso.getAuthority().equals("ROLE_AGENTE"));
+                permiso.getAuthority().equals(TipoRol.ADMINISTRADOR.autoridad())
+                        || permiso.getAuthority().equals(TipoRol.AGENTE.autoridad()));
         return servicio.listar(reservaId, cuenta.getName(), esEquipo);
     }
 }

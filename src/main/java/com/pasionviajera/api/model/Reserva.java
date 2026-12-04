@@ -32,7 +32,7 @@ public class Reserva {
     protected Reserva() {}
 
     public Reserva(Usuario usuario, PaqueteViaje paquete, LocalDate fechaInicioViaje,
-                   LocalDate fechaFinViaje, Integer cantidadViajeros, BigDecimal totalPagar) {
+                   LocalDate fechaFinViaje, Integer cantidadViajeros, BigDecimal totalPagar, EstadoReserva estado) {
         this.usuario = usuario;
         this.paquete = paquete;
         this.fechaReserva = LocalDateTime.now();
@@ -40,7 +40,7 @@ public class Reserva {
         this.fechaFinViaje = fechaFinViaje;
         this.cantidadViajeros = cantidadViajeros;
         this.totalPagar = totalPagar;
-        this.estado = "PENDIENTE";
+        this.estado = estado.name();
     }
 
     public Integer getId() { return id; }

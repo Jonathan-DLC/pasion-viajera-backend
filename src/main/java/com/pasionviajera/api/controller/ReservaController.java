@@ -3,6 +3,7 @@ package com.pasionviajera.api.controller;
 import com.pasionviajera.api.Dto.ReservaRequest;
 import com.pasionviajera.api.Dto.ReservaResponse;
 import com.pasionviajera.api.Service.ReservaService;
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import java.security.Principal;
@@ -11,6 +12,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
 @Tag(name = "Reservas")
+@SecurityRequirement(name = "bearerAuth")
 @RestController
 @RequestMapping("/api/reservas")
 public class ReservaController {

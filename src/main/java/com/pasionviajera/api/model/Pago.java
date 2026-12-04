@@ -24,11 +24,11 @@ public class Pago {
 
     protected Pago() {}
 
-    public Pago(Reserva reserva, BigDecimal monto, String metodoPago) {
+    public Pago(Reserva reserva, BigDecimal monto, String metodoPago, EstadoPago estadoPago) {
         this.reserva = reserva;
         this.monto = monto;
         this.metodoPago = metodoPago;
-        this.estadoPago = "PENDIENTE";
+        this.estadoPago = estadoPago.name();
         this.fechaPago = LocalDateTime.now();
     }
 

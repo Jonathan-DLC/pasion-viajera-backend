@@ -3,6 +3,7 @@ package com.pasionviajera.api.controller;
 import com.pasionviajera.api.Dto.ContactoRequest;
 import com.pasionviajera.api.Dto.ContactoResponse;
 import com.pasionviajera.api.Service.ContactoService;
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import java.security.Principal;
@@ -26,6 +27,7 @@ public class ContactoController {
         return servicio.guardar(cuenta == null ? null : cuenta.getName(), datos);
     }
 
+    @SecurityRequirement(name = "bearerAuth")
     @GetMapping
     public List<ContactoResponse> listar() {
         return servicio.listar();

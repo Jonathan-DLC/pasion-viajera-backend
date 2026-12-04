@@ -3,6 +3,7 @@ package com.pasionviajera.api.Service;
 import com.pasionviajera.api.Dto.RegistroRequest;
 import com.pasionviajera.api.Dto.UsuarioResponse;
 import com.pasionviajera.api.model.Rol;
+import com.pasionviajera.api.model.TipoRol;
 import com.pasionviajera.api.model.Usuario;
 import com.pasionviajera.api.repository.RolRepository;
 import com.pasionviajera.api.repository.UsuarioRepository;
@@ -38,7 +39,7 @@ public class UsuarioService implements UserDetailsService {
         }
         String hash = encoder.encode(datos.contrasena());
         // El bloqueo del rol evita que dos registros simultáneos guarden el mismo correo.
-        Rol rol = roles.findByNombre("Cliente")
+        Rol rol = roles.findByNombre(TipoRol.CLIENTE.nombre())
                 .orElseThrow(() -> new IllegalStateException("Falta el rol Cliente en el SQL base."));
         if (usuarios.existsByEmailIgnoreCase(email)) {
             throw new ResponseStatusException(HttpStatus.CONFLICT, "El correo ya tiene una cuenta.");
@@ -52,13 +53,9 @@ public class UsuarioService implements UserDetailsService {
     @Transactional(readOnly = true)
     public UserDetails loadUserByUsername(String email) {
         Usuario usuario = usuarioPorEmail(email);
-        String rol = switch (usuario.getRol().getNombre()) {
-            case "Administrador" -> "ADMINISTRADOR";
-            case "Agente de viajes" -> "AGENTE";
-            case "Cliente" -> "CLIENTE";
-            default -> throw new UsernameNotFoundException("Rol de cuenta desconocido.");
-        };
-        return User.withUsername(usuario.getEmail()).password(usuario.getPasswordHash()).roles(rol).build();
+        TipoRol rol = TipoRol.desdeNombre(usuario.getRol().getNombre())
+                .orElseThrow(() -> new UsernameNotFoundException("Rol de cuenta desconocido."));
+        return User.withUsername(usuario.getEmail()).password(usuario.getPasswordHash()).roles(rol.name()).build();
     }
 
     @Transactional(readOnly = true)

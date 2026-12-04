@@ -2,6 +2,7 @@ package com.pasionviajera.api.Service;
 
 import com.pasionviajera.api.Dto.ReservaRequest;
 import com.pasionviajera.api.Dto.ReservaResponse;
+import com.pasionviajera.api.model.EstadoReserva;
 import com.pasionviajera.api.model.PaqueteViaje;
 import com.pasionviajera.api.model.Reserva;
 import com.pasionviajera.api.model.Usuario;
@@ -10,6 +11,7 @@ import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;
 import java.util.List;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -20,11 +22,14 @@ public class ReservaService {
     private final ReservaRepository reservas;
     private final PaqueteService paquetes;
     private final UsuarioService usuarios;
+    private final EstadoReserva estadoInicial;
 
-    public ReservaService(ReservaRepository reservas, PaqueteService paquetes, UsuarioService usuarios) {
+    public ReservaService(ReservaRepository reservas, PaqueteService paquetes, UsuarioService usuarios,
+                          @Value("${viajera.reservas.estado-inicial}") EstadoReserva estadoInicial) {
         this.reservas = reservas;
         this.paquetes = paquetes;
         this.usuarios = usuarios;
+        this.estadoInicial = estadoInicial;
     }
 
     @Transactional
@@ -48,7 +53,8 @@ public class ReservaService {
         if (ChronoUnit.DAYS.between(inicio, LocalDate.of(9999, 12, 31)) < duracion) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "La fecha de regreso supera el rango permitido.");
         }
-        Reserva reserva = new Reserva(usuario, paquete, inicio, inicio.plusDays(duracion), cantidad, total);
+        Reserva reserva = new Reserva(usuario, paquete, inicio, inicio.plusDays(duracion),
+                cantidad, total, estadoInicial);
         paquete.descontarCupos(cantidad);
         return ReservaResponse.desde(reservas.save(reserva));
     }
