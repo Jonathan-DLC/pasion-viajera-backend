@@ -22,6 +22,27 @@ public class Destino {
     private String imagenUrl;
     private Boolean activo;
 
+    protected Destino() {}
+
+    public Destino(String nombre, String pais, String ciudad, String descripcion, String imagenUrl) {
+        actualizar(nombre, pais, ciudad, descripcion, imagenUrl, true);
+    }
+
+    public void actualizar(String nombre, String pais, String ciudad, String descripcion, String imagenUrl, Boolean activo) {
+        this.nombre = nombre;
+        this.pais = pais;
+        this.ciudad = ciudad;
+        this.descripcion = descripcion;
+        this.imagenUrl = imagenUrl;
+        if (activo != null) {
+            this.activo = activo;
+        }
+    }
+
+    public void desactivar() {
+        activo = false;
+    }
+
     public Integer getId() { return id; }
     public String getNombre() { return nombre; }
     public String getPais() { return pais; }
