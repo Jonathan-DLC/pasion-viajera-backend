@@ -74,39 +74,30 @@ INSERT INTO public.roles (id_rol, nombre_rol) VALUES
     (2, 'Cliente'),
     (3, 'Agente de viajes');
 
+-- Destinos 100% en Colombia (los primeros 5 coinciden con el catálogo principal del frontend).
 INSERT INTO public.destinos (id_destino, nombre, pais, ciudad, descripcion, imagen_url, activo) VALUES
-    (1, 'Cartagena de Indias', 'Colombia', 'Cartagena', 'Ciudad colonial, playas caribeñas y cultura.', 'https://images.unsplash.com/photo-1535490392237-6a9d2b1a3e1b', TRUE),
-    (2, 'San Andres', 'Colombia', 'San Andres', 'Isla paradisiaca de aguas cristalinas.', 'https://images.unsplash.com/photo-1519046904884-53103b34b206', TRUE),
-    (3, 'Medellin', 'Colombia', 'Medellin', 'Ciudad de la eterna primavera y cultura urbana.', 'https://images.unsplash.com/photo-1518621736915-f3b1c7e7c9e8', TRUE),
-    (4, 'Santa Marta', 'Colombia', 'Santa Marta', 'Playas, naturaleza y montañas.', 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e', TRUE),
-    (5, 'Paris', 'Francia', 'Paris', 'Monumentos, museos y gastronomia europea.', 'https://images.unsplash.com/photo-1502602898657-3e91760cbb34', TRUE),
-    (6, 'Cancun', 'Mexico', 'Cancun', 'Resorts, playas y actividades acuaticas.', 'https://images.unsplash.com/photo-1510097467424-534e4c7d1e8d', TRUE),
-    (7, 'Cusco', 'Peru', 'Cusco', 'Historia Inca, montanas y arqueologia.', 'https://images.unsplash.com/photo-1526392060635-9d6019884377', TRUE),
-    (8, 'Tokyo', 'Japon', 'Tokyo', 'Tecnologia, anime, cultura y gastronomia japonesa.', 'https://images.unsplash.com/photo-1540959733332-eab4deabeeaf', TRUE),
-    (9, 'San Gil', 'Colombia', 'San Gil', 'Destino de aventura, rafting y senderismo.', 'https://images.unsplash.com/photo-1470770841072-f978cf4d019e', TRUE),
-    (10, 'Villa de Leyva', 'Colombia', 'Villa de Leyva', 'Arquitectura colonial y paisajes historicos.', 'https://images.unsplash.com/photo-1516483638261-f4dbaf036963', TRUE),
-    (11, 'Guatape', 'Colombia', 'Guatape', 'Embalse, paisajes y la famosa Piedra del Penol.', 'https://images.unsplash.com/photo-1470770841072-f978cf4d019e', TRUE),
-    (12, 'Rio de Janeiro', 'Brasil', 'Rio de Janeiro', 'Playas, samba y paisajes urbanos.', 'https://images.unsplash.com/photo-1483729558449-99ef09a8c325', TRUE),
-    (13, 'Madrid', 'Espana', 'Madrid', 'Arte, gastronomia y cultura espanola.', 'https://images.unsplash.com/photo-1539037116277-4db20889f2d4', TRUE),
-    (14, 'Punta Cana', 'Republica Dominicana', 'Punta Cana', 'Resorts, playas y descanso tropical.', 'https://images.unsplash.com/photo-1499793983690-e29da59ef1c2', TRUE),
-    (15, 'New York', 'Estados Unidos', 'New York', 'Rascacielos, parques, museos y entretenimiento.', 'https://images.unsplash.com/photo-1496442226666-8d4d0e62e6e9', TRUE);
+    (1, 'San Andrés', 'Colombia', 'San Andrés', 'Playa · Caribe colombiano, mar de siete colores y arena blanca.', 'https://images.unsplash.com/photo-1592782985575-a96c6e647155?q=80&w=928&auto=format&fit=crop', TRUE),
+    (2, 'La Guajira', 'Colombia', 'Cabo de la Vela', 'Naturaleza · Desierto y mar, dunas de Taroa y cultura Wayúu.', 'https://images.unsplash.com/photo-1509316975850-ff9c5deb0cd9?q=80&w=928&auto=format&fit=crop', TRUE),
+    (3, 'Santa Marta', 'Colombia', 'Santa Marta', 'Playa · Playa y Sierra Nevada, Parque Tayrona y bahías cristalinas.', 'https://images.unsplash.com/photo-1473116763249-2faaef81ccda?w=928&auto=format&fit=crop', TRUE),
+    (4, 'Cartagena', 'Colombia', 'Cartagena de Indias', 'Cultura · Ciudad amurallada, historia colonial y atardeceres caribeños.', 'https://images.unsplash.com/photo-1714686495394-73e2bb1bbd39?q=80&w=1472&auto=format&fit=crop', TRUE),
+    (5, 'Eje Cafetero', 'Colombia', 'Salento', 'Naturaleza · Naturaleza y cultura cafetera en el Valle del Cocora.', 'https://images.unsplash.com/photo-1501785888041-af3ef285b470?q=80&w=928&auto=format&fit=crop', TRUE),
+    (6, 'Medellín', 'Colombia', 'Medellín', 'Ciudad · Ciudad de la eterna primavera, Comuna 13 y cultura urbana.', 'https://images.unsplash.com/photo-1518621736915-f3b1c7e7c9e8?q=80&w=928&auto=format&fit=crop', TRUE),
+    (7, 'San Gil', 'Colombia', 'San Gil', 'Montaña · Destino de aventura en Santander, rafting y Cañón del Chicamocha.', 'https://images.unsplash.com/photo-1470770841072-f978cf4d019e?q=80&w=928&auto=format&fit=crop', TRUE),
+    (8, 'Villa de Leyva', 'Colombia', 'Villa de Leyva', 'Cultura · Arquitectura colonial, plaza empedrada y paisajes de Boyacá.', 'https://images.unsplash.com/photo-1516483638261-f4dbaf036963?q=80&w=928&auto=format&fit=crop', TRUE),
+    (9, 'Guatapé', 'Colombia', 'Guatapé', 'Montaña · Embalse, calles de zócalos coloridos y la Piedra del Peñol.', 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?q=80&w=928&auto=format&fit=crop', TRUE),
+    (10, 'Amazonas', 'Colombia', 'Leticia', 'Naturaleza · Selva tropical, río Amazonas y avistamiento de fauna.', 'https://images.unsplash.com/photo-1511497584788-876760111969?q=80&w=928&auto=format&fit=crop', TRUE);
 
 INSERT INTO public.paquetes_viaje (id_paquete, id_destino, titulo, descripcion, precio_por_persona, duracion_dias, cupos_disponibles) VALUES
-    (1, 1, 'Cartagena Magica', 'Hotel, desayuno y recorrido por la ciudad amurallada.', 850000.00, 4, 20),
-    (2, 2, 'San Andres Paraiso', 'Alojamiento, vuelos y tour por Johnny Cay.', 1450000.00, 5, 15),
-    (3, 3, 'Medellin Cultural', 'Tour por la ciudad, Comuna 13 y alojamiento.', 650000.00, 3, 25),
-    (4, 4, 'Santa Marta Natural', 'Visita al Tayrona y alojamiento cerca de la playa.', 980000.00, 5, 18),
-    (5, 5, 'Paris Romantico', 'Recorrido por la Torre Eiffel y el Museo del Louvre.', 6500000.00, 7, 10),
-    (6, 6, 'Cancun Todo Incluido', 'Hotel todo incluido, playa y actividades acuaticas.', 4200000.00, 6, 12),
-    (7, 7, 'Aventura en Cusco', 'Valle Sagrado y experiencia Machu Picchu.', 3800000.00, 6, 14),
-    (8, 8, 'Tokyo Moderno', 'Experiencia cultural, hotel y recorridos por Tokyo.', 7200000.00, 8, 8),
-    (9, 9, 'San Gil Extremo', 'Rafting, deportes de aventura y alojamiento.', 550000.00, 3, 20),
-    (10, 10, 'Villa de Leyva Colonial', 'Hotel y recorrido por sitios historicos.', 480000.00, 2, 16),
-    (11, 11, 'Guatape Aventura', 'Tour por el embalse y ascenso a la Piedra del Penol.', 390000.00, 2, 20),
-    (12, 12, 'Rio de Janeiro Tropical', 'Playas de Copacabana, city tour y alojamiento.', 5200000.00, 7, 10),
-    (13, 13, 'Madrid Cultural', 'Recorrido por museos, plazas y gastronomia.', 4500000.00, 6, 12),
-    (14, 14, 'Punta Cana Relax', 'Resort todo incluido y actividades en la playa.', 3900000.00, 5, 15),
-    (15, 15, 'New York City Experience', 'Tour por Manhattan, Central Park y Times Square.', 5800000.00, 7, 10);
+    (1, 1, 'Paraíso en San Andrés', 'Caribe colombiano: alojamiento, recorrido por Johnny Cay y playas de siete colores.', 950000.00, 5, 20),
+    (2, 2, 'Aventura en La Guajira', 'Desierto y mar: Cabo de la Vela, Punta Gallinas y encuentro con la cultura Wayúu.', 750000.00, 4, 16),
+    (3, 3, 'Experiencia Santa Marta', 'Playa y Sierra Nevada: visita al Parque Tayrona y alojamiento cerca del mar.', 950000.00, 4, 18),
+    (4, 4, 'Escapada a Cartagena', 'Ciudad amurallada: hotel colonial, recorrido histórico y tour por islas cercanas.', 850000.00, 3, 20),
+    (5, 5, 'Aventura en el Eje Cafetero', 'Naturaleza y cultura cafetera: Valle del Cocora, Salento y finca tradicional.', 780000.00, 4, 18),
+    (6, 6, 'Medellín Cultural', 'Tour por la ciudad, Comuna 13, metrocable y alojamiento en El Poblado.', 650000.00, 3, 25),
+    (7, 7, 'San Gil Extremo', 'Rafting en el río Fonce, parapente en Chicamocha y hospedaje campestre.', 550000.00, 3, 20),
+    (8, 8, 'Villa de Leyva Colonial', 'Hotel boutique, Pozos Azules y recorrido por sitios históricos de Boyacá.', 480000.00, 2, 16),
+    (9, 9, 'Guatapé Aventura', 'Paseo en lancha por el embalse y ascenso a la Piedra del Peñol.', 390000.00, 2, 20),
+    (10, 10, 'Expedición Amazonas', 'Navegación por el río Amazonas, senderismo en selva y comunidades locales.', 1650000.00, 5, 12);
 
 -- Las altas nuevas deben continuar después de los IDs de los datos iniciales.
 SELECT setval(pg_get_serial_sequence('public.roles', 'id_rol'), max(id_rol)) FROM public.roles;
