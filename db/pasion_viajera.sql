@@ -89,7 +89,7 @@ INSERT INTO public.destinos (id_destino, nombre, pais, ciudad, descripcion, imag
     (12, 'Rio de Janeiro', 'Brasil', 'Rio de Janeiro', 'Playas, samba y paisajes urbanos.', 'https://images.unsplash.com/photo-1483729558449-99ef09a8c325', TRUE),
     (13, 'Madrid', 'Espana', 'Madrid', 'Arte, gastronomia y cultura espanola.', 'https://images.unsplash.com/photo-1539037116277-4db20889f2d4', TRUE),
     (14, 'Punta Cana', 'Republica Dominicana', 'Punta Cana', 'Resorts, playas y descanso tropical.', 'https://images.unsplash.com/photo-1499793983690-e29da59ef1c2', TRUE),
-    (15, 'New York', 'Estados Unidos', 'New York', 'Rascacielos, parques, museos y entretenimiento.', 'https://images.unsplash.com/photo-149 NYC', TRUE);
+    (15, 'New York', 'Estados Unidos', 'New York', 'Rascacielos, parques, museos y entretenimiento.', 'https://images.unsplash.com/photo-1496442226666-8d4d0e62e6e9', TRUE);
 
 INSERT INTO public.paquetes_viaje (id_paquete, id_destino, titulo, descripcion, precio_por_persona, duracion_dias, cupos_disponibles) VALUES
     (1, 1, 'Cartagena Magica', 'Hotel, desayuno y recorrido por la ciudad amurallada.', 850000.00, 4, 20),

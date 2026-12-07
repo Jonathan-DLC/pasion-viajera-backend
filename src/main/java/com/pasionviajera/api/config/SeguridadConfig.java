@@ -4,7 +4,9 @@ import com.pasionviajera.api.Service.UsuarioService;
 import com.pasionviajera.api.model.TipoRol;
 import io.swagger.v3.oas.annotations.enums.SecuritySchemeType;
 import io.swagger.v3.oas.annotations.security.SecurityScheme;
+import jakarta.servlet.DispatcherType;
 import java.nio.charset.StandardCharsets;
+import java.util.List;
 import javax.crypto.SecretKey;
 import javax.crypto.spec.SecretKeySpec;
 import org.springframework.beans.factory.annotation.Value;
@@ -30,6 +32,9 @@ import org.springframework.security.oauth2.server.resource.authentication.JwtAut
 import org.springframework.security.oauth2.server.resource.authentication.JwtGrantedAuthoritiesConverter;
 import org.springframework.security.oauth2.server.resource.web.BearerTokenAuthenticationEntryPoint;
 import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.web.cors.CorsConfiguration;
+import org.springframework.web.cors.CorsConfigurationSource;
+import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 
 @Configuration
 @SecurityScheme(name = "bearerAuth", type = SecuritySchemeType.HTTP, scheme = "bearer", bearerFormat = "JWT")
@@ -81,6 +86,17 @@ public class SeguridadConfig {
     }
 
     @Bean
+    CorsConfigurationSource corsConfigurationSource(@Value("${viajera.catalogo.origenes}") List<String> origenes) {
+        CorsConfiguration permisos = new CorsConfiguration();
+        permisos.setAllowedOrigins(origenes);
+        permisos.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "OPTIONS"));
+        permisos.setAllowedHeaders(List.of("Authorization", "Content-Type"));
+        UrlBasedCorsConfigurationSource fuente = new UrlBasedCorsConfigurationSource();
+        fuente.registerCorsConfiguration("/api/**", permisos);
+        return fuente;
+    }
+
+    @Bean
     SecurityFilterChain seguridad(HttpSecurity http, JwtAuthenticationConverter convertidor) throws Exception {
         return http
                 .cors(Customizer.withDefaults())
@@ -90,6 +106,7 @@ public class SeguridadConfig {
                 .exceptionHandling(errores -> errores.authenticationEntryPoint(new BearerTokenAuthenticationEntryPoint()))
                 .authorizeHttpRequests(reglas -> reglas
                         .requestMatchers("/error", "/swagger-ui.html", "/swagger-ui/**", "/v3/api-docs/**").permitAll()
+                        .dispatcherTypeMatchers(DispatcherType.ERROR).permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/destinos/**", "/api/paquetes/**").permitAll()
                         .requestMatchers(HttpMethod.POST, "/api/registro", "/api/login", "/api/contacto").permitAll()
                         .requestMatchers("/api/destinos/**", "/api/paquetes/**").hasRole(TipoRol.ADMINISTRADOR.name())
