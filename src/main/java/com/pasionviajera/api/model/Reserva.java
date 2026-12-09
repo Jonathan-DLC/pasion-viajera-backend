@@ -43,6 +43,14 @@ public class Reserva {
         this.estado = estado.name();
     }
 
+    public void confirmar() {
+        this.estado = EstadoReserva.CONFIRMADA.name();
+    }
+
+    public void cancelar() {
+        this.estado = EstadoReserva.CANCELADA.name();
+    }
+
     public Integer getId() { return id; }
     public Usuario getUsuario() { return usuario; }
     public PaqueteViaje getPaquete() { return paquete; }

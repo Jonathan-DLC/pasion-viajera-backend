@@ -89,7 +89,7 @@ public class SeguridadConfig {
     CorsConfigurationSource corsConfigurationSource(@Value("${viajera.catalogo.origenes}") List<String> origenes) {
         CorsConfiguration permisos = new CorsConfiguration();
         permisos.setAllowedOrigins(origenes);
-        permisos.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "OPTIONS"));
+        permisos.setAllowedMethods(List.of("GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"));
         permisos.setAllowedHeaders(List.of("Authorization", "Content-Type"));
         UrlBasedCorsConfigurationSource fuente = new UrlBasedCorsConfigurationSource();
         fuente.registerCorsConfiguration("/api/**", permisos);
@@ -112,6 +112,8 @@ public class SeguridadConfig {
                         .requestMatchers("/api/destinos/**", "/api/paquetes/**").hasRole(TipoRol.ADMINISTRADOR.name())
                         .requestMatchers(HttpMethod.GET, "/api/contacto").hasAnyRole(TipoRol.ADMINISTRADOR.name(), TipoRol.AGENTE.name())
                         .requestMatchers(HttpMethod.POST, "/api/reservas/*/pagos").hasAnyRole(TipoRol.ADMINISTRADOR.name(), TipoRol.AGENTE.name())
+                        .requestMatchers(HttpMethod.GET, "/api/reservas/todas").hasAnyRole(TipoRol.ADMINISTRADOR.name(), TipoRol.AGENTE.name())
+                        .requestMatchers(HttpMethod.PATCH, "/api/reservas/*/confirmar").hasAnyRole(TipoRol.ADMINISTRADOR.name(), TipoRol.AGENTE.name())
                         .requestMatchers("/api/reservas/**", "/api/cuenta").authenticated()
                         .anyRequest().denyAll())
                 .oauth2ResourceServer(oauth -> oauth.jwt(jwt -> jwt.jwtAuthenticationConverter(convertidor)))

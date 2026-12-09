@@ -1,5 +1,6 @@
 package com.pasionviajera.api.Service;
 
+import com.pasionviajera.api.Dto.ReservaAdminResponse;
 import com.pasionviajera.api.Dto.ReservaRequest;
 import com.pasionviajera.api.Dto.ReservaResponse;
 import com.pasionviajera.api.model.EstadoReserva;
@@ -66,8 +67,44 @@ public class ReservaService {
     }
 
     @Transactional(readOnly = true)
+    public List<ReservaAdminResponse> listarTodas() {
+        return reservas.findAllByOrderByIdDesc().stream().map(ReservaAdminResponse::desde).toList();
+    }
+
+    @Transactional(readOnly = true)
     public ReservaResponse buscar(String email, Integer id) {
         return ReservaResponse.desde(encontrarPropia(email, id));
+    }
+
+    @Transactional
+    public ReservaResponse confirmar(Integer id) {
+        Reserva reserva = reservas.buscarParaActualizar(id).orElseThrow(this::reservaNoEncontrada);
+        if (EstadoReserva.CANCELADA.name().equals(reserva.getEstado())) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "No se puede confirmar una reserva cancelada.");
+        }
+        if (EstadoReserva.CONFIRMADA.name().equals(reserva.getEstado())) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "La reserva ya está confirmada.");
+        }
+        reserva.confirmar();
+        return ReservaResponse.desde(reserva);
+    }
+
+    @Transactional
+    public ReservaResponse cancelar(Integer id, String email, boolean esEquipo) {
+        Reserva reserva = esEquipo
+                ? reservas.buscarParaActualizar(id).orElseThrow(this::reservaNoEncontrada)
+                : reservas.buscarPropiaParaActualizar(id, usuarios.usuarioPorEmail(email).getId())
+                        .orElseThrow(this::reservaNoEncontrada);
+
+        if (EstadoReserva.CANCELADA.name().equals(reserva.getEstado())) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "La reserva ya está cancelada.");
+        }
+
+        // Bloquea el paquete para devolver los cupos de forma segura.
+        PaqueteViaje paquete = paquetes.buscarParaActualizar(reserva.getPaquete().getId());
+        paquete.devolverCupos(reserva.getCantidadViajeros());
+        reserva.cancelar();
+        return ReservaResponse.desde(reserva);
     }
 
     Reserva encontrar(Integer id) {
