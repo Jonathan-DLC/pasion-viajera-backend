@@ -23,6 +23,7 @@ CREATE TABLE public.destinos (
     ciudad varchar(100) NOT NULL,
     descripcion text,
     imagen_url varchar(255),
+    imagen_datos bytea,
     activo boolean
 );
 
