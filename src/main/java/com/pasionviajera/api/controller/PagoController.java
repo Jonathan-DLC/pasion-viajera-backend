@@ -31,9 +31,13 @@ public class PagoController {
 
     @GetMapping
     public List<PagoResponse> listar(@PathVariable Integer reservaId, Authentication cuenta) {
-        boolean esEquipo = cuenta.getAuthorities().stream().anyMatch(permiso ->
+        boolean esEquipo = esEquipo(cuenta);
+        return servicio.listar(reservaId, cuenta.getName(), esEquipo);
+    }
+
+    private boolean esEquipo(Authentication cuenta) {
+        return cuenta.getAuthorities().stream().anyMatch(permiso ->
                 permiso.getAuthority().equals(TipoRol.ADMINISTRADOR.autoridad())
                         || permiso.getAuthority().equals(TipoRol.AGENTE.autoridad()));
-        return servicio.listar(reservaId, cuenta.getName(), esEquipo);
     }
 }

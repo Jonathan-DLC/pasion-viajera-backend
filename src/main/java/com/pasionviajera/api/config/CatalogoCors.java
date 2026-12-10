@@ -15,7 +15,9 @@ public class CatalogoCors implements WebMvcConfigurer {
 
     @Override
     public void addCorsMappings(CorsRegistry registro) {
-        registro.addMapping("/api/destinos/**").allowedOrigins(origenes).allowedMethods("GET");
-        registro.addMapping("/api/paquetes/**").allowedOrigins(origenes).allowedMethods("GET");
+        registro.addMapping("/api/**")
+                .allowedOrigins(origenes)
+                .allowedMethods("GET", "POST", "PUT", "DELETE", "OPTIONS")
+                .allowedHeaders("Content-Type", "Authorization");
     }
 }

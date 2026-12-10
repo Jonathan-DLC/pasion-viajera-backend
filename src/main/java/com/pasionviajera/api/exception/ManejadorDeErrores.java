@@ -6,6 +6,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.core.Ordered;
 import org.springframework.core.annotation.Order;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ProblemDetail;
 import org.springframework.http.converter.HttpMessageNotReadableException;
@@ -80,6 +81,15 @@ public class ManejadorDeErrores {
         ProblemDetail problema = ProblemDetail.forStatusAndDetail(HttpStatus.METHOD_NOT_ALLOWED,
                 "El metodo HTTP no esta permitido para esta ruta.");
         problema.setTitle("Metodo no permitido");
+        return problema;
+    }
+
+    @ExceptionHandler(DataIntegrityViolationException.class)
+    public ProblemDetail conflictoDatos(DataIntegrityViolationException error) {
+        log.warn("Conflicto de datos en la base", error);
+        ProblemDetail problema = ProblemDetail.forStatusAndDetail(HttpStatus.CONFLICT,
+                "No se pudo guardar la informacion porque entra en conflicto con datos existentes.");
+        problema.setTitle("Conflicto de datos");
         return problema;
     }
 
