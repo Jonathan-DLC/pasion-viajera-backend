@@ -5,10 +5,12 @@ import com.pasionviajera.api.model.TipoRol;
 import io.swagger.v3.oas.annotations.enums.SecuritySchemeType;
 import io.swagger.v3.oas.annotations.security.SecurityScheme;
 import jakarta.servlet.DispatcherType;
+import jakarta.servlet.http.HttpServletResponse;
 import java.nio.charset.StandardCharsets;
 import java.util.List;
 import javax.crypto.SecretKey;
 import javax.crypto.spec.SecretKeySpec;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -31,10 +33,14 @@ import org.springframework.security.oauth2.jwt.NimbusJwtEncoder;
 import org.springframework.security.oauth2.server.resource.authentication.JwtAuthenticationConverter;
 import org.springframework.security.oauth2.server.resource.authentication.JwtGrantedAuthoritiesConverter;
 import org.springframework.security.oauth2.server.resource.web.BearerTokenAuthenticationEntryPoint;
+import org.springframework.security.oauth2.server.resource.web.access.BearerTokenAccessDeniedHandler;
+import org.springframework.security.web.AuthenticationEntryPoint;
 import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.security.web.access.AccessDeniedHandler;
 import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.CorsConfigurationSource;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
+import org.springframework.web.servlet.HandlerExceptionResolver;
 
 @Configuration
 @SecurityScheme(name = "bearerAuth", type = SecuritySchemeType.HTTP, scheme = "bearer", bearerFormat = "JWT")
@@ -97,13 +103,31 @@ public class SeguridadConfig {
     }
 
     @Bean
-    SecurityFilterChain seguridad(HttpSecurity http, JwtAuthenticationConverter convertidor) throws Exception {
+    SecurityFilterChain seguridad(HttpSecurity http, JwtAuthenticationConverter convertidor,
+            @Qualifier("handlerExceptionResolver") HandlerExceptionResolver erroresMvc) throws Exception {
+        var entradaBearer = new BearerTokenAuthenticationEntryPoint();
+        var accesoBearer = new BearerTokenAccessDeniedHandler();
+
+        // Spring conserva el encabezado Bearer y el manejador de la API escribe el mensaje JSON.
+        AuthenticationEntryPoint sinSesion = (solicitud, respuesta, error) -> {
+            entradaBearer.commence(solicitud, respuesta, error);
+            if (respuesta.getStatus() == HttpServletResponse.SC_UNAUTHORIZED) {
+                erroresMvc.resolveException(solicitud, respuesta, null, error);
+            }
+        };
+        AccessDeniedHandler sinPermiso = (solicitud, respuesta, error) -> {
+            accesoBearer.handle(solicitud, respuesta, error);
+            erroresMvc.resolveException(solicitud, respuesta, null, error);
+        };
+
         return http
                 .cors(Customizer.withDefaults())
                 // La API autentica peticiones con el encabezado Bearer.
                 .csrf(AbstractHttpConfigurer::disable)
                 .sessionManagement(sesion -> sesion.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
-                .exceptionHandling(errores -> errores.authenticationEntryPoint(new BearerTokenAuthenticationEntryPoint()))
+                .exceptionHandling(errores -> errores
+                        .authenticationEntryPoint(sinSesion)
+                        .accessDeniedHandler(sinPermiso))
                 .authorizeHttpRequests(reglas -> reglas
                         .requestMatchers("/error", "/swagger-ui.html", "/swagger-ui/**", "/v3/api-docs/**").permitAll()
                         .dispatcherTypeMatchers(DispatcherType.ERROR).permitAll()
@@ -116,7 +140,10 @@ public class SeguridadConfig {
                         .requestMatchers(HttpMethod.PATCH, "/api/reservas/*/confirmar").hasAnyRole(TipoRol.ADMINISTRADOR.name(), TipoRol.AGENTE.name())
                         .requestMatchers("/api/reservas/**", "/api/cuenta").authenticated()
                         .anyRequest().denyAll())
-                .oauth2ResourceServer(oauth -> oauth.jwt(jwt -> jwt.jwtAuthenticationConverter(convertidor)))
+                .oauth2ResourceServer(oauth -> oauth
+                        .authenticationEntryPoint(sinSesion)
+                        .accessDeniedHandler(sinPermiso)
+                        .jwt(jwt -> jwt.jwtAuthenticationConverter(convertidor)))
                 .logout(AbstractHttpConfigurer::disable)
                 .build();
     }
