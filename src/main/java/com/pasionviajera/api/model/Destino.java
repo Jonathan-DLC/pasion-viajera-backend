@@ -39,6 +39,10 @@ public class Destino {
         }
     }
 
+    public void cambiarImagen(String imagenUrl) {
+        this.imagenUrl = imagenUrl;
+    }
+
     public void desactivar() {
         activo = false;
     }

@@ -4,8 +4,6 @@ import com.pasionviajera.api.Service.UsuarioService;
 import com.pasionviajera.api.model.TipoRol;
 import io.swagger.v3.oas.annotations.enums.SecuritySchemeType;
 import io.swagger.v3.oas.annotations.security.SecurityScheme;
-import jakarta.servlet.http.HttpServletResponse;
-import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import javax.crypto.SecretKey;
 import javax.crypto.spec.SecretKeySpec;
@@ -13,8 +11,6 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
-import org.springframework.http.MediaType;
-import org.springframework.http.ProblemDetail;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.ProviderManager;
 import org.springframework.security.authentication.dao.DaoAuthenticationProvider;
@@ -32,6 +28,7 @@ import org.springframework.security.oauth2.jwt.NimbusJwtDecoder;
 import org.springframework.security.oauth2.jwt.NimbusJwtEncoder;
 import org.springframework.security.oauth2.server.resource.authentication.JwtAuthenticationConverter;
 import org.springframework.security.oauth2.server.resource.authentication.JwtGrantedAuthoritiesConverter;
+import org.springframework.security.oauth2.server.resource.web.BearerTokenAuthenticationEntryPoint;
 import org.springframework.security.web.SecurityFilterChain;
 
 @Configuration
@@ -90,11 +87,7 @@ public class SeguridadConfig {
                 // La API autentica peticiones con el encabezado Bearer.
                 .csrf(AbstractHttpConfigurer::disable)
                 .sessionManagement(sesion -> sesion.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
-                .exceptionHandling(errores -> errores
-                        .authenticationEntryPoint((request, response, error) -> escribirError(response, 401,
-                                "No autenticado", "Debes iniciar sesion para continuar."))
-                        .accessDeniedHandler((request, response, error) -> escribirError(response, 403,
-                                "Acceso denegado", "No tienes permisos para realizar esta accion.")))
+                .exceptionHandling(errores -> errores.authenticationEntryPoint(new BearerTokenAuthenticationEntryPoint()))
                 .authorizeHttpRequests(reglas -> reglas
                         .requestMatchers("/error", "/swagger-ui.html", "/swagger-ui/**", "/v3/api-docs/**").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/destinos/**", "/api/paquetes/**").permitAll()
@@ -107,21 +100,5 @@ public class SeguridadConfig {
                 .oauth2ResourceServer(oauth -> oauth.jwt(jwt -> jwt.jwtAuthenticationConverter(convertidor)))
                 .logout(AbstractHttpConfigurer::disable)
                 .build();
-    }
-
-    private void escribirError(HttpServletResponse response, int estado, String titulo, String mensaje) throws IOException {
-        ProblemDetail problema = ProblemDetail.forStatus(estado);
-        problema.setTitle(titulo);
-        problema.setDetail(mensaje);
-        response.setStatus(estado);
-        response.setContentType(MediaType.APPLICATION_PROBLEM_JSON_VALUE);
-        response.setCharacterEncoding(StandardCharsets.UTF_8.name());
-        String json = "{\"type\":\"about:blank\",\"title\":\"" + escapar(titulo) + "\",\"status\":" + estado
-                + ",\"detail\":\"" + escapar(mensaje) + "\"}";
-        response.getWriter().write(json);
-    }
-
-    private String escapar(String texto) {
-        return texto.replace("\\", "\\\\").replace("\"", "\\\"");
     }
 }

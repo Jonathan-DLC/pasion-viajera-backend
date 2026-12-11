@@ -19,6 +19,7 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 
 import java.util.List;
 import org.springframework.http.ResponseEntity;
+import org.springframework.http.MediaType;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -58,6 +59,12 @@ public class DestinoController {
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void desactivar(@PathVariable Integer id) {
         servicio.desactivar(id);
+    }
+
+    @Operation(summary = "Obtiene la foto subida de un destino activo")
+    @GetMapping(value = "/{id}/imagen", produces = MediaType.IMAGE_JPEG_VALUE)
+    public ResponseEntity<byte[]> imagen(@PathVariable Integer id) {
+        return ResponseEntity.of(servicio.buscarImagen(id));
     }
 
     @Operation(summary = "Consulta un destino activo por ID")

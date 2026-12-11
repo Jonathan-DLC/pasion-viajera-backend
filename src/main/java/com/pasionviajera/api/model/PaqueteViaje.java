@@ -43,6 +43,10 @@ public class PaqueteViaje {
         cuposDisponibles -= cantidad;
     }
 
+    public void devolverCupos(int cantidad) {
+        cuposDisponibles += cantidad;
+    }
+
     public Integer getId() { return id; }
     public Destino getDestino() { return destino; }
     public String getTitulo() { return titulo; }

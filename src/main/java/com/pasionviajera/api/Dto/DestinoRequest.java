@@ -9,6 +9,7 @@ public record DestinoRequest(
         @NotBlank @Size(max = 100) String pais,
         @NotBlank @Size(max = 100) String ciudad,
         String descripcion,
-        @Size(max = 255) @Pattern(regexp = "(?:https?://\\S+)?") String imagenUrl,
+        @Size(max = 255) @Pattern(regexp = "(?:https?://\\S+|/api/destinos/\\d+/imagen\\?v=[a-f0-9-]+)?") String imagenUrl,
+        @Size(max = 1048576, message = "La foto procesada supera 1 MB.") byte[] imagenArchivo,
         Boolean activo
 ) {}
