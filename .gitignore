@@ -37,3 +37,5 @@ build/
 .env.*
 !.env.example
 /config/application.properties
+
+src/main/resources/application-alexis.properties
