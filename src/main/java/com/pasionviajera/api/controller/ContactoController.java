@@ -3,6 +3,7 @@ package com.pasionviajera.api.controller;
 import com.pasionviajera.api.Dto.ContactoRequest;
 import com.pasionviajera.api.Dto.ContactoResponse;
 import com.pasionviajera.api.Service.ContactoService;
+import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
@@ -31,5 +32,13 @@ public class ContactoController {
     @GetMapping
     public List<ContactoResponse> listar() {
         return servicio.listar();
+    }
+
+    @Operation(summary = "Elimina un mensaje de contacto (solo Administrador)")
+    @SecurityRequirement(name = "bearerAuth")
+    @DeleteMapping("/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void eliminar(@PathVariable Integer id) {
+        servicio.eliminar(id);
     }
 }

@@ -1,5 +1,6 @@
 package com.pasionviajera.api.exception;
 
+import com.pasionviajera.api.pasarela.DatoPagoInvalidoException;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import org.slf4j.Logger;
@@ -34,6 +35,14 @@ public class ManejadorDeErrores {
         ProblemDetail problema = ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST, "Revisa los campos indicados.");
         problema.setTitle("Datos invalidos");
         problema.setProperty("campos", campos);
+        return problema;
+    }
+
+    @ExceptionHandler(DatoPagoInvalidoException.class)
+    public ProblemDetail datoPagoInvalido(DatoPagoInvalidoException error) {
+        ProblemDetail problema = ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST, error.getMessage());
+        problema.setTitle("Datos de pago invalidos");
+        problema.setProperty("campos", Map.of(error.getCampo(), error.getMessage()));
         return problema;
     }
 

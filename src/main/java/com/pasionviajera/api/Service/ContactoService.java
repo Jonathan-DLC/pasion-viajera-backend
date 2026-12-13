@@ -6,8 +6,10 @@ import com.pasionviajera.api.model.MensajeContacto;
 import com.pasionviajera.api.model.Usuario;
 import com.pasionviajera.api.repository.ContactoRepository;
 import java.util.List;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.server.ResponseStatusException;
 
 @Service
 public class ContactoService {
@@ -29,5 +31,12 @@ public class ContactoService {
 
     public List<ContactoResponse> listar() {
         return contactos.findAllByOrderByIdDesc().stream().map(ContactoResponse::desde).toList();
+    }
+
+    @Transactional
+    public void eliminar(Integer id) {
+        MensajeContacto contacto = contactos.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Mensaje inexistente."));
+        contactos.delete(contacto);
     }
 }
